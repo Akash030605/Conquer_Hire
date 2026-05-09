@@ -9,38 +9,286 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as ServicesRouteImport } from './routes/services'
+import { Route as InsightsRouteImport } from './routes/insights'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CareersRouteImport } from './routes/careers'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ServicesOtherSolutionsRouteImport } from './routes/services.other-solutions'
+import { Route as ServicesNonItHiringRouteImport } from './routes/services.non-it-hiring'
+import { Route as ServicesItHiringRouteImport } from './routes/services.it-hiring'
+import { Route as InsightsIndustryReportsRouteImport } from './routes/insights.industry-reports'
+import { Route as InsightsHiringTrendsRouteImport } from './routes/insights.hiring-trends'
+import { Route as CareersRequirementsRouteImport } from './routes/careers.requirements'
+import { Route as CareersPositionsRouteImport } from './routes/careers.positions'
+import { Route as CareersEventsRouteImport } from './routes/careers.events'
+import { Route as AboutWhyConquerHireRouteImport } from './routes/about.why-conquer-hire'
+import { Route as AboutTeamRouteImport } from './routes/about.team'
+import { Route as AboutMissionVisionRouteImport } from './routes/about.mission-vision'
+import { Route as AboutHistoryRouteImport } from './routes/about.history'
 
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InsightsRoute = InsightsRouteImport.update({
+  id: '/insights',
+  path: '/insights',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CareersRoute = CareersRouteImport.update({
+  id: '/careers',
+  path: '/careers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesOtherSolutionsRoute = ServicesOtherSolutionsRouteImport.update({
+  id: '/other-solutions',
+  path: '/other-solutions',
+  getParentRoute: () => ServicesRoute,
+} as any)
+const ServicesNonItHiringRoute = ServicesNonItHiringRouteImport.update({
+  id: '/non-it-hiring',
+  path: '/non-it-hiring',
+  getParentRoute: () => ServicesRoute,
+} as any)
+const ServicesItHiringRoute = ServicesItHiringRouteImport.update({
+  id: '/it-hiring',
+  path: '/it-hiring',
+  getParentRoute: () => ServicesRoute,
+} as any)
+const InsightsIndustryReportsRoute = InsightsIndustryReportsRouteImport.update({
+  id: '/industry-reports',
+  path: '/industry-reports',
+  getParentRoute: () => InsightsRoute,
+} as any)
+const InsightsHiringTrendsRoute = InsightsHiringTrendsRouteImport.update({
+  id: '/hiring-trends',
+  path: '/hiring-trends',
+  getParentRoute: () => InsightsRoute,
+} as any)
+const CareersRequirementsRoute = CareersRequirementsRouteImport.update({
+  id: '/requirements',
+  path: '/requirements',
+  getParentRoute: () => CareersRoute,
+} as any)
+const CareersPositionsRoute = CareersPositionsRouteImport.update({
+  id: '/positions',
+  path: '/positions',
+  getParentRoute: () => CareersRoute,
+} as any)
+const CareersEventsRoute = CareersEventsRouteImport.update({
+  id: '/events',
+  path: '/events',
+  getParentRoute: () => CareersRoute,
+} as any)
+const AboutWhyConquerHireRoute = AboutWhyConquerHireRouteImport.update({
+  id: '/why-conquer-hire',
+  path: '/why-conquer-hire',
+  getParentRoute: () => AboutRoute,
+} as any)
+const AboutTeamRoute = AboutTeamRouteImport.update({
+  id: '/team',
+  path: '/team',
+  getParentRoute: () => AboutRoute,
+} as any)
+const AboutMissionVisionRoute = AboutMissionVisionRouteImport.update({
+  id: '/mission-vision',
+  path: '/mission-vision',
+  getParentRoute: () => AboutRoute,
+} as any)
+const AboutHistoryRoute = AboutHistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => AboutRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRouteWithChildren
+  '/careers': typeof CareersRouteWithChildren
+  '/contact': typeof ContactRoute
+  '/insights': typeof InsightsRouteWithChildren
+  '/services': typeof ServicesRouteWithChildren
+  '/about/history': typeof AboutHistoryRoute
+  '/about/mission-vision': typeof AboutMissionVisionRoute
+  '/about/team': typeof AboutTeamRoute
+  '/about/why-conquer-hire': typeof AboutWhyConquerHireRoute
+  '/careers/events': typeof CareersEventsRoute
+  '/careers/positions': typeof CareersPositionsRoute
+  '/careers/requirements': typeof CareersRequirementsRoute
+  '/insights/hiring-trends': typeof InsightsHiringTrendsRoute
+  '/insights/industry-reports': typeof InsightsIndustryReportsRoute
+  '/services/it-hiring': typeof ServicesItHiringRoute
+  '/services/non-it-hiring': typeof ServicesNonItHiringRoute
+  '/services/other-solutions': typeof ServicesOtherSolutionsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRouteWithChildren
+  '/careers': typeof CareersRouteWithChildren
+  '/contact': typeof ContactRoute
+  '/insights': typeof InsightsRouteWithChildren
+  '/services': typeof ServicesRouteWithChildren
+  '/about/history': typeof AboutHistoryRoute
+  '/about/mission-vision': typeof AboutMissionVisionRoute
+  '/about/team': typeof AboutTeamRoute
+  '/about/why-conquer-hire': typeof AboutWhyConquerHireRoute
+  '/careers/events': typeof CareersEventsRoute
+  '/careers/positions': typeof CareersPositionsRoute
+  '/careers/requirements': typeof CareersRequirementsRoute
+  '/insights/hiring-trends': typeof InsightsHiringTrendsRoute
+  '/insights/industry-reports': typeof InsightsIndustryReportsRoute
+  '/services/it-hiring': typeof ServicesItHiringRoute
+  '/services/non-it-hiring': typeof ServicesNonItHiringRoute
+  '/services/other-solutions': typeof ServicesOtherSolutionsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRouteWithChildren
+  '/careers': typeof CareersRouteWithChildren
+  '/contact': typeof ContactRoute
+  '/insights': typeof InsightsRouteWithChildren
+  '/services': typeof ServicesRouteWithChildren
+  '/about/history': typeof AboutHistoryRoute
+  '/about/mission-vision': typeof AboutMissionVisionRoute
+  '/about/team': typeof AboutTeamRoute
+  '/about/why-conquer-hire': typeof AboutWhyConquerHireRoute
+  '/careers/events': typeof CareersEventsRoute
+  '/careers/positions': typeof CareersPositionsRoute
+  '/careers/requirements': typeof CareersRequirementsRoute
+  '/insights/hiring-trends': typeof InsightsHiringTrendsRoute
+  '/insights/industry-reports': typeof InsightsIndustryReportsRoute
+  '/services/it-hiring': typeof ServicesItHiringRoute
+  '/services/non-it-hiring': typeof ServicesNonItHiringRoute
+  '/services/other-solutions': typeof ServicesOtherSolutionsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/careers'
+    | '/contact'
+    | '/insights'
+    | '/services'
+    | '/about/history'
+    | '/about/mission-vision'
+    | '/about/team'
+    | '/about/why-conquer-hire'
+    | '/careers/events'
+    | '/careers/positions'
+    | '/careers/requirements'
+    | '/insights/hiring-trends'
+    | '/insights/industry-reports'
+    | '/services/it-hiring'
+    | '/services/non-it-hiring'
+    | '/services/other-solutions'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/careers'
+    | '/contact'
+    | '/insights'
+    | '/services'
+    | '/about/history'
+    | '/about/mission-vision'
+    | '/about/team'
+    | '/about/why-conquer-hire'
+    | '/careers/events'
+    | '/careers/positions'
+    | '/careers/requirements'
+    | '/insights/hiring-trends'
+    | '/insights/industry-reports'
+    | '/services/it-hiring'
+    | '/services/non-it-hiring'
+    | '/services/other-solutions'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/careers'
+    | '/contact'
+    | '/insights'
+    | '/services'
+    | '/about/history'
+    | '/about/mission-vision'
+    | '/about/team'
+    | '/about/why-conquer-hire'
+    | '/careers/events'
+    | '/careers/positions'
+    | '/careers/requirements'
+    | '/insights/hiring-trends'
+    | '/insights/industry-reports'
+    | '/services/it-hiring'
+    | '/services/non-it-hiring'
+    | '/services/other-solutions'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRouteWithChildren
+  CareersRoute: typeof CareersRouteWithChildren
+  ContactRoute: typeof ContactRoute
+  InsightsRoute: typeof InsightsRouteWithChildren
+  ServicesRoute: typeof ServicesRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights': {
+      id: '/insights'
+      path: '/insights'
+      fullPath: '/insights'
+      preLoaderRoute: typeof InsightsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/careers': {
+      id: '/careers'
+      path: '/careers'
+      fullPath: '/careers'
+      preLoaderRoute: typeof CareersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,22 +296,162 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/other-solutions': {
+      id: '/services/other-solutions'
+      path: '/other-solutions'
+      fullPath: '/services/other-solutions'
+      preLoaderRoute: typeof ServicesOtherSolutionsRouteImport
+      parentRoute: typeof ServicesRoute
+    }
+    '/services/non-it-hiring': {
+      id: '/services/non-it-hiring'
+      path: '/non-it-hiring'
+      fullPath: '/services/non-it-hiring'
+      preLoaderRoute: typeof ServicesNonItHiringRouteImport
+      parentRoute: typeof ServicesRoute
+    }
+    '/services/it-hiring': {
+      id: '/services/it-hiring'
+      path: '/it-hiring'
+      fullPath: '/services/it-hiring'
+      preLoaderRoute: typeof ServicesItHiringRouteImport
+      parentRoute: typeof ServicesRoute
+    }
+    '/insights/industry-reports': {
+      id: '/insights/industry-reports'
+      path: '/industry-reports'
+      fullPath: '/insights/industry-reports'
+      preLoaderRoute: typeof InsightsIndustryReportsRouteImport
+      parentRoute: typeof InsightsRoute
+    }
+    '/insights/hiring-trends': {
+      id: '/insights/hiring-trends'
+      path: '/hiring-trends'
+      fullPath: '/insights/hiring-trends'
+      preLoaderRoute: typeof InsightsHiringTrendsRouteImport
+      parentRoute: typeof InsightsRoute
+    }
+    '/careers/requirements': {
+      id: '/careers/requirements'
+      path: '/requirements'
+      fullPath: '/careers/requirements'
+      preLoaderRoute: typeof CareersRequirementsRouteImport
+      parentRoute: typeof CareersRoute
+    }
+    '/careers/positions': {
+      id: '/careers/positions'
+      path: '/positions'
+      fullPath: '/careers/positions'
+      preLoaderRoute: typeof CareersPositionsRouteImport
+      parentRoute: typeof CareersRoute
+    }
+    '/careers/events': {
+      id: '/careers/events'
+      path: '/events'
+      fullPath: '/careers/events'
+      preLoaderRoute: typeof CareersEventsRouteImport
+      parentRoute: typeof CareersRoute
+    }
+    '/about/why-conquer-hire': {
+      id: '/about/why-conquer-hire'
+      path: '/why-conquer-hire'
+      fullPath: '/about/why-conquer-hire'
+      preLoaderRoute: typeof AboutWhyConquerHireRouteImport
+      parentRoute: typeof AboutRoute
+    }
+    '/about/team': {
+      id: '/about/team'
+      path: '/team'
+      fullPath: '/about/team'
+      preLoaderRoute: typeof AboutTeamRouteImport
+      parentRoute: typeof AboutRoute
+    }
+    '/about/mission-vision': {
+      id: '/about/mission-vision'
+      path: '/mission-vision'
+      fullPath: '/about/mission-vision'
+      preLoaderRoute: typeof AboutMissionVisionRouteImport
+      parentRoute: typeof AboutRoute
+    }
+    '/about/history': {
+      id: '/about/history'
+      path: '/history'
+      fullPath: '/about/history'
+      preLoaderRoute: typeof AboutHistoryRouteImport
+      parentRoute: typeof AboutRoute
+    }
   }
 }
 
+interface AboutRouteChildren {
+  AboutHistoryRoute: typeof AboutHistoryRoute
+  AboutMissionVisionRoute: typeof AboutMissionVisionRoute
+  AboutTeamRoute: typeof AboutTeamRoute
+  AboutWhyConquerHireRoute: typeof AboutWhyConquerHireRoute
+}
+
+const AboutRouteChildren: AboutRouteChildren = {
+  AboutHistoryRoute: AboutHistoryRoute,
+  AboutMissionVisionRoute: AboutMissionVisionRoute,
+  AboutTeamRoute: AboutTeamRoute,
+  AboutWhyConquerHireRoute: AboutWhyConquerHireRoute,
+}
+
+const AboutRouteWithChildren = AboutRoute._addFileChildren(AboutRouteChildren)
+
+interface CareersRouteChildren {
+  CareersEventsRoute: typeof CareersEventsRoute
+  CareersPositionsRoute: typeof CareersPositionsRoute
+  CareersRequirementsRoute: typeof CareersRequirementsRoute
+}
+
+const CareersRouteChildren: CareersRouteChildren = {
+  CareersEventsRoute: CareersEventsRoute,
+  CareersPositionsRoute: CareersPositionsRoute,
+  CareersRequirementsRoute: CareersRequirementsRoute,
+}
+
+const CareersRouteWithChildren =
+  CareersRoute._addFileChildren(CareersRouteChildren)
+
+interface InsightsRouteChildren {
+  InsightsHiringTrendsRoute: typeof InsightsHiringTrendsRoute
+  InsightsIndustryReportsRoute: typeof InsightsIndustryReportsRoute
+}
+
+const InsightsRouteChildren: InsightsRouteChildren = {
+  InsightsHiringTrendsRoute: InsightsHiringTrendsRoute,
+  InsightsIndustryReportsRoute: InsightsIndustryReportsRoute,
+}
+
+const InsightsRouteWithChildren = InsightsRoute._addFileChildren(
+  InsightsRouteChildren,
+)
+
+interface ServicesRouteChildren {
+  ServicesItHiringRoute: typeof ServicesItHiringRoute
+  ServicesNonItHiringRoute: typeof ServicesNonItHiringRoute
+  ServicesOtherSolutionsRoute: typeof ServicesOtherSolutionsRoute
+}
+
+const ServicesRouteChildren: ServicesRouteChildren = {
+  ServicesItHiringRoute: ServicesItHiringRoute,
+  ServicesNonItHiringRoute: ServicesNonItHiringRoute,
+  ServicesOtherSolutionsRoute: ServicesOtherSolutionsRoute,
+}
+
+const ServicesRouteWithChildren = ServicesRoute._addFileChildren(
+  ServicesRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRouteWithChildren,
+  CareersRoute: CareersRouteWithChildren,
+  ContactRoute: ContactRoute,
+  InsightsRoute: InsightsRouteWithChildren,
+  ServicesRoute: ServicesRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
