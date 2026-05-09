@@ -9,38 +9,110 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutWhyConquerHireRouteImport } from './routes/about.why-conquer-hire'
+import { Route as AboutTeamRouteImport } from './routes/about.team'
+import { Route as AboutMissionVisionRouteImport } from './routes/about.mission-vision'
+import { Route as AboutHistoryRouteImport } from './routes/about.history'
 
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutWhyConquerHireRoute = AboutWhyConquerHireRouteImport.update({
+  id: '/why-conquer-hire',
+  path: '/why-conquer-hire',
+  getParentRoute: () => AboutRoute,
+} as any)
+const AboutTeamRoute = AboutTeamRouteImport.update({
+  id: '/team',
+  path: '/team',
+  getParentRoute: () => AboutRoute,
+} as any)
+const AboutMissionVisionRoute = AboutMissionVisionRouteImport.update({
+  id: '/mission-vision',
+  path: '/mission-vision',
+  getParentRoute: () => AboutRoute,
+} as any)
+const AboutHistoryRoute = AboutHistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => AboutRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRouteWithChildren
+  '/about/history': typeof AboutHistoryRoute
+  '/about/mission-vision': typeof AboutMissionVisionRoute
+  '/about/team': typeof AboutTeamRoute
+  '/about/why-conquer-hire': typeof AboutWhyConquerHireRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRouteWithChildren
+  '/about/history': typeof AboutHistoryRoute
+  '/about/mission-vision': typeof AboutMissionVisionRoute
+  '/about/team': typeof AboutTeamRoute
+  '/about/why-conquer-hire': typeof AboutWhyConquerHireRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRouteWithChildren
+  '/about/history': typeof AboutHistoryRoute
+  '/about/mission-vision': typeof AboutMissionVisionRoute
+  '/about/team': typeof AboutTeamRoute
+  '/about/why-conquer-hire': typeof AboutWhyConquerHireRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/about/history'
+    | '/about/mission-vision'
+    | '/about/team'
+    | '/about/why-conquer-hire'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/about/history'
+    | '/about/mission-vision'
+    | '/about/team'
+    | '/about/why-conquer-hire'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/about/history'
+    | '/about/mission-vision'
+    | '/about/team'
+    | '/about/why-conquer-hire'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,12 +120,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about/why-conquer-hire': {
+      id: '/about/why-conquer-hire'
+      path: '/why-conquer-hire'
+      fullPath: '/about/why-conquer-hire'
+      preLoaderRoute: typeof AboutWhyConquerHireRouteImport
+      parentRoute: typeof AboutRoute
+    }
+    '/about/team': {
+      id: '/about/team'
+      path: '/team'
+      fullPath: '/about/team'
+      preLoaderRoute: typeof AboutTeamRouteImport
+      parentRoute: typeof AboutRoute
+    }
+    '/about/mission-vision': {
+      id: '/about/mission-vision'
+      path: '/mission-vision'
+      fullPath: '/about/mission-vision'
+      preLoaderRoute: typeof AboutMissionVisionRouteImport
+      parentRoute: typeof AboutRoute
+    }
+    '/about/history': {
+      id: '/about/history'
+      path: '/history'
+      fullPath: '/about/history'
+      preLoaderRoute: typeof AboutHistoryRouteImport
+      parentRoute: typeof AboutRoute
+    }
   }
 }
 
+interface AboutRouteChildren {
+  AboutHistoryRoute: typeof AboutHistoryRoute
+  AboutMissionVisionRoute: typeof AboutMissionVisionRoute
+  AboutTeamRoute: typeof AboutTeamRoute
+  AboutWhyConquerHireRoute: typeof AboutWhyConquerHireRoute
+}
+
+const AboutRouteChildren: AboutRouteChildren = {
+  AboutHistoryRoute: AboutHistoryRoute,
+  AboutMissionVisionRoute: AboutMissionVisionRoute,
+  AboutTeamRoute: AboutTeamRoute,
+  AboutWhyConquerHireRoute: AboutWhyConquerHireRoute,
+}
+
+const AboutRouteWithChildren = AboutRoute._addFileChildren(AboutRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
