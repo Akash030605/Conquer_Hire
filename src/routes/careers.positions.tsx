@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/PageHero";
 import { useState } from "react";
 import { MapPin, Briefcase, ChevronDown, ArrowRight } from "lucide-react";
@@ -23,6 +23,8 @@ const jobs = [
 function PositionsPage() {
   const [filter, setFilter] = useState<typeof departments[number]>("All");
   const [openId, setOpenId] = useState<string | null>(null);
+  const [submittingFor, setSubmittingFor] = useState<string | null>(null);
+  const [feedbackFor, setFeedbackFor] = useState<Record<string, string>>({});
   const filtered = filter === "All" ? jobs : jobs.filter((j) => j.dep === filter);
 
   return (
@@ -88,7 +90,74 @@ function PositionsPage() {
                               ))}
                             </ul>
                           </div>
-                          <Link to="/contact" className="btn-primary md:col-span-2 sm:w-fit">Apply Now <ArrowRight size={16} /></Link>
+                          <form
+                            className="md:col-span-2 grid md:grid-cols-2 gap-3"
+                            onSubmit={async (event) => {
+                              event.preventDefault();
+                              setFeedbackFor((prev) => ({ ...prev, [j.t]: "" }));
+                              setSubmittingFor(j.t);
+                              const formData = new FormData(event.currentTarget);
+                              const payload = {
+                                fullName: String(formData.get("fullName") ?? ""),
+                                email: String(formData.get("email") ?? ""),
+                                phone: String(formData.get("phone") ?? ""),
+                                currentCompany: String(formData.get("currentCompany") ?? ""),
+                                experience: String(formData.get("experience") ?? ""),
+                                linkedInUrl: String(formData.get("linkedInUrl") ?? ""),
+                                message: String(formData.get("message") ?? ""),
+                                roleTitle: j.t,
+                                department: j.dep,
+                                location: j.loc,
+                                employmentType: j.type,
+                                sourcePath: window.location.pathname,
+                                honeypot: String(formData.get("website") ?? ""),
+                              };
+
+                              try {
+                                const response = await fetch("/api/applications", {
+                                  method: "POST",
+                                  headers: { "content-type": "application/json" },
+                                  body: JSON.stringify(payload),
+                                });
+                                const result = (await response.json()) as {
+                                  ok: boolean;
+                                  error?: { message?: string };
+                                };
+                                if (!response.ok || !result.ok) {
+                                  setFeedbackFor((prev) => ({
+                                    ...prev,
+                                    [j.t]: result.error?.message ?? "Unable to submit application.",
+                                  }));
+                                  return;
+                                }
+                                event.currentTarget.reset();
+                                setFeedbackFor((prev) => ({
+                                  ...prev,
+                                  [j.t]: "Application submitted. Our team will contact you soon.",
+                                }));
+                              } catch {
+                                setFeedbackFor((prev) => ({
+                                  ...prev,
+                                  [j.t]: "Network error. Please try again.",
+                                }));
+                              } finally {
+                                setSubmittingFor(null);
+                              }
+                            }}
+                          >
+                            <input required name="fullName" placeholder="Full name" className="w-full bg-white/5 border border-white/15 rounded-md px-3 py-2 text-sm text-white placeholder:text-grey-mid focus:border-orange focus:outline-none" />
+                            <input required type="email" name="email" placeholder="Email" className="w-full bg-white/5 border border-white/15 rounded-md px-3 py-2 text-sm text-white placeholder:text-grey-mid focus:border-orange focus:outline-none" />
+                            <input name="phone" placeholder="Phone" className="w-full bg-white/5 border border-white/15 rounded-md px-3 py-2 text-sm text-white placeholder:text-grey-mid focus:border-orange focus:outline-none" />
+                            <input name="currentCompany" placeholder="Current company (optional)" className="w-full bg-white/5 border border-white/15 rounded-md px-3 py-2 text-sm text-white placeholder:text-grey-mid focus:border-orange focus:outline-none" />
+                            <input name="experience" placeholder="Experience (e.g. 2 years)" className="w-full bg-white/5 border border-white/15 rounded-md px-3 py-2 text-sm text-white placeholder:text-grey-mid focus:border-orange focus:outline-none" />
+                            <input name="linkedInUrl" placeholder="LinkedIn URL (optional)" className="w-full bg-white/5 border border-white/15 rounded-md px-3 py-2 text-sm text-white placeholder:text-grey-mid focus:border-orange focus:outline-none" />
+                            <textarea name="message" rows={3} placeholder="Anything else we should know?" className="md:col-span-2 w-full bg-white/5 border border-white/15 rounded-md px-3 py-2 text-sm text-white placeholder:text-grey-mid focus:border-orange focus:outline-none" />
+                            <input type="text" name="website" className="hidden" tabIndex={-1} autoComplete="off" />
+                            {feedbackFor[j.t] ? <p className="md:col-span-2 text-sm text-grey-mid">{feedbackFor[j.t]}</p> : null}
+                            <button className="btn-primary md:col-span-2 sm:w-fit" type="submit" disabled={submittingFor === j.t}>
+                              {submittingFor === j.t ? "Submitting..." : "Apply Now"} <ArrowRight size={16} />
+                            </button>
+                          </form>
                         </div>
                       </motion.div>
                     )}

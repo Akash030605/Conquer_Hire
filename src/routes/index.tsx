@@ -32,9 +32,9 @@ function HomePage() {
         <Particles count={30} />
         <div
           className="absolute -right-32 -top-32 w-[600px] h-[600px] rounded-full pointer-events-none"
-          style={{ background: "radial-gradient(circle, rgba(249,115,22,0.25), transparent 70%)" }}
+          style={{ background: "radial-gradient(circle, rgba(255,59,59,0.25), transparent 70%)" }}
         />
-        <div className="container-x relative grid lg:grid-cols-12 gap-10 items-center min-h-[calc(100vh-72px)] py-16">
+        <div className="container-x relative grid lg:grid-cols-12 gap-10 items-center min-h-[calc(100vh-88px)] py-16">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -72,13 +72,13 @@ function HomePage() {
                   <div className="text-xs text-grey-mid uppercase tracking-wider">Active Pipeline</div>
                   <div className="text-lg font-display font-semibold">Hiring Mandates</div>
                 </div>
-                <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+                <div className="w-2 h-2 rounded-full bg-orange-glow animate-pulse" />
               </div>
               <div className="space-y-2.5">
                 {[
-                  { role: "Sr. ML Engineer", co: "Product Co.", st: "Sourcing", c: "bg-orange/20 text-orange" },
-                  { role: "DevOps Lead", co: "GCC", st: "Interviewing", c: "bg-blue-400/20 text-blue-300" },
-                  { role: "VP Engineering", co: "FinTech", st: "Offered", c: "bg-green-400/20 text-green-300" },
+                  { role: "Sr. ML Engineer", co: "Product Co.", st: "Sourcing", c: "bg-orange/20 text-orange-glow" },
+                  { role: "DevOps Lead", co: "GCC", st: "Interviewing", c: "bg-white/10 text-grey-mid" },
+                  { role: "VP Engineering", co: "FinTech", st: "Offered", c: "bg-orange/20 text-orange" },
                 ].map((r) => (
                   <div key={r.role} className="flex items-center justify-between bg-white/5 rounded-lg px-3 py-2.5">
                     <div>
@@ -98,7 +98,7 @@ function HomePage() {
                 <div className="w-20 h-10">
                   <ResponsiveContainer>
                     <LineChart data={sparkData}>
-                      <Line type="monotone" dataKey="v" stroke="#fb923c" strokeWidth={2} dot={false} />
+                      <Line type="monotone" dataKey="v" stroke="#ff3b3b" strokeWidth={2} dot={false} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>
@@ -111,7 +111,7 @@ function HomePage() {
               <div className="h-12">
                 <ResponsiveContainer>
                   <BarChart data={barData}>
-                    <Bar dataKey="v" fill="#f97316" radius={[3, 3, 0, 0]} />
+                    <Bar dataKey="v" fill="#e50914" radius={[3, 3, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -229,8 +229,8 @@ function HomePage() {
                     className="h-14 rounded-lg flex items-center px-5 text-white font-semibold shadow-md"
                     style={{
                       width: s.w,
-                      background: `linear-gradient(135deg, #0a1628, #1e3a5f)`,
-                      borderLeft: "3px solid #f97316",
+                      background: `linear-gradient(135deg, #0d0d0d, #1d1d1d)`,
+                      borderLeft: "3px solid #e50914",
                     }}
                   >
                     {s.l}
@@ -324,7 +324,7 @@ function HomePage() {
                 transition={{ duration: 0.4, delay: i * 0.05 }}
                 className={`bg-white rounded-2xl overflow-hidden border border-slate-200 hover:-translate-y-1 hover:shadow-xl transition group ${i === 0 ? "lg:col-span-2 lg:row-span-1" : ""}`}
               >
-                <div className="h-32 group-hover:brightness-110 transition" style={{ background: "linear-gradient(135deg, #0a1628, #f97316)" }}>
+                <div className="h-32 group-hover:brightness-110 transition" style={{ background: "linear-gradient(135deg, #0d0d0d, #e50914)" }}>
                   <div className="p-4 label-tag !text-white">{a.c}</div>
                 </div>
                 <div className="p-6">

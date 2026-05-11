@@ -49,7 +49,7 @@ function NonITPage() {
                 { l: "Mid-Level Managers", w: "90%" },
                 { l: "Individual Contributors", w: "100%" },
               ].map((row) => (
-                <div key={row.l} className="rounded-lg px-5 py-4 text-white font-semibold text-center" style={{ width: row.w, background: "linear-gradient(135deg, #0a1628, #1e3a5f)", borderTop: "3px solid #f97316" }}>
+                <div key={row.l} className="rounded-lg px-5 py-4 text-white font-semibold text-center" style={{ width: row.w, background: "linear-gradient(135deg, #0d0d0d, #1d1d1d)", borderTop: "3px solid #e50914" }}>
                   {row.l}
                 </div>
               ))}

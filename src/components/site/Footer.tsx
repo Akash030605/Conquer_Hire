@@ -8,7 +8,7 @@ export function Footer() {
       <div className="container-x relative py-16">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
           <div>
-            <img src="/assets/conquer-hire-logo.png" alt="Conquer Hire" className="h-11 mb-4" />
+            <img src="/assets/conquer-hire-logo.png" alt="Conquer Hire" className="h-28 w-auto mb-4" />
             <p className="text-grey-mid text-sm leading-relaxed mb-5">
               India's strategic workforce partner — building high-performance teams across IT, GCC, Leadership, and Enterprise functions.
             </p>
@@ -66,15 +66,15 @@ export function Footer() {
           <div>
             <div className="label-tag mb-4">Contact</div>
             <ul className="space-y-3 text-sm text-grey-mid">
-              <li className="flex gap-3"><MapPin size={16} className="text-orange shrink-0 mt-0.5" /> Bengaluru, Karnataka, India</li>
-              <li className="flex gap-3"><Mail size={16} className="text-orange shrink-0 mt-0.5" /> info@conquerhire.com</li>
-              <li className="flex gap-3"><Phone size={16} className="text-orange shrink-0 mt-0.5" /> +91 9XXXXXXXXX</li>
+              <li className="flex gap-3"><MapPin size={16} className="text-orange-glow shrink-0 mt-0.5" /> Bengaluru, Karnataka, India</li>
+              <li className="flex gap-3"><Mail size={16} className="text-orange-glow shrink-0 mt-0.5" /> info@conquerhire.com</li>
+              <li className="flex gap-3"><Phone size={16} className="text-orange-glow shrink-0 mt-0.5" /> +91 9XXXXXXXXX</li>
             </ul>
             <a
               href="https://wa.me/919000000000"
               target="_blank"
               rel="noreferrer"
-              className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#25D366] text-white text-sm font-semibold hover:opacity-90 transition"
+              className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-md bg-orange text-white text-sm font-semibold hover:bg-orange-glow transition"
             >
               <MessageCircle size={16} /> WhatsApp Us
             </a>

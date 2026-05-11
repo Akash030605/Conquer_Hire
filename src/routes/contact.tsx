@@ -23,9 +23,12 @@ const schema = z.object({
 function ContactPage() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    setSubmitError(null);
     const fd = new FormData(e.currentTarget);
     const data = Object.fromEntries(fd.entries());
     const res = schema.safeParse(data);
@@ -36,7 +39,29 @@ function ContactPage() {
       return;
     }
     setErrors({});
-    setSent(true);
+    setSubmitting(true);
+    try {
+      const response = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          ...res.data,
+          sourcePath: window.location.pathname,
+          honeypot: typeof data.website === "string" ? data.website : "",
+        }),
+      });
+      const payload = (await response.json()) as { ok: boolean; error?: { message?: string } };
+      if (!response.ok || !payload.ok) {
+        setSubmitError(payload.error?.message ?? "Unable to submit request.");
+        return;
+      }
+      e.currentTarget.reset();
+      setSent(true);
+    } catch {
+      setSubmitError("Network error. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -67,8 +92,10 @@ function ContactPage() {
                   <label className="block text-sm font-semibold mb-2">Message / Details</label>
                   <textarea name="message" rows={4} maxLength={1500} className="w-full bg-white/5 border border-white/15 rounded-md px-4 py-3 text-white placeholder:text-grey-mid focus:border-orange focus:outline-none transition" placeholder="Briefly describe your hiring needs..." />
                 </div>
-                <button type="submit" className="btn-primary w-full">
-                  Schedule Hiring Discussion <ArrowRight size={16} />
+                <input type="text" name="website" className="hidden" tabIndex={-1} autoComplete="off" />
+                {submitError ? <p className="text-sm text-red-400">{submitError}</p> : null}
+                <button type="submit" className="btn-primary w-full" disabled={submitting}>
+                  {submitting ? "Submitting..." : "Schedule Hiring Discussion"} <ArrowRight size={16} />
                 </button>
               </form>
             )}
@@ -76,10 +103,10 @@ function ContactPage() {
 
           <div className="lg:col-span-5 space-y-4">
             {[
-              { I: Mail, t: "Email", v: "info@conquerhire.com", h: "mailto:info@conquerhire.com" },
-              { I: Phone, t: "Phone", v: "+91 9XXXXXXXXX", h: "tel:+919000000000" },
+              { I: Mail, t: "Email", v: "conquerhire@gmail.com", h: "mailto:conquerhire@gmail.com" },
+              { I: Phone, t: "Phone", v: "+91 9XXXXXXXXX", h: "tel:+919686866231" },
               { I: MapPin, t: "Office", v: "Bengaluru, Karnataka, India" },
-              { I: Linkedin, t: "LinkedIn", v: "/company/conquerhire", h: "#" },
+              { I: Linkedin, t: "LinkedIn", v: "/company/conquer-hire", h: "#" },
             ].map((c) => (
               <a key={c.t} href={c.h || "#"} className="glass rounded-2xl p-5 flex items-center gap-4 hover:bg-white/10 transition">
                 <div className="w-11 h-11 rounded-full bg-orange/15 border border-orange/30 flex items-center justify-center shrink-0">
@@ -91,7 +118,7 @@ function ContactPage() {
                 </div>
               </a>
             ))}
-            <a href="https://wa.me/919000000000" target="_blank" rel="noreferrer" className="flex items-center gap-3 bg-[#25D366] text-white rounded-2xl p-5 font-semibold hover:opacity-90 transition">
+            <a href="https://wa.me/919686866231" target="_blank" rel="noreferrer" className="flex items-center gap-3 bg-orange text-white rounded-2xl p-5 font-semibold hover:bg-orange-glow transition">
               <MessageCircle size={22} /> Chat directly on WhatsApp
             </a>
             <div className="glass rounded-2xl p-5 flex items-center gap-3">

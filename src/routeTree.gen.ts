@@ -23,10 +23,22 @@ import { Route as InsightsHiringTrendsRouteImport } from './routes/insights.hiri
 import { Route as CareersRequirementsRouteImport } from './routes/careers.requirements'
 import { Route as CareersPositionsRouteImport } from './routes/careers.positions'
 import { Route as CareersEventsRouteImport } from './routes/careers.events'
+import { Route as ApiLeadsRouteImport } from './routes/api.leads'
+import { Route as ApiApplicationsRouteImport } from './routes/api.applications'
+import { Route as AdminRequestsRouteImport } from './routes/admin.requests'
+import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as AboutWhyConquerHireRouteImport } from './routes/about.why-conquer-hire'
 import { Route as AboutTeamRouteImport } from './routes/about.team'
 import { Route as AboutMissionVisionRouteImport } from './routes/about.mission-vision'
 import { Route as AboutHistoryRouteImport } from './routes/about.history'
+import { Route as AboutAboutConquerRouteImport } from './routes/about.about-conquer'
+import { Route as ApiNewsletterSubscribeRouteImport } from './routes/api.newsletter.subscribe'
+import { Route as ApiAdminRequestsRouteImport } from './routes/api.admin.requests'
+import { Route as ApiAdminMeRouteImport } from './routes/api.admin.me'
+import { Route as ApiAdminLogoutRouteImport } from './routes/api.admin.logout'
+import { Route as ApiAdminLoginRouteImport } from './routes/api.admin.login'
+import { Route as AdminRequestsIdRouteImport } from './routes/admin.requests.$id'
+import { Route as ApiAdminRequestsIdRouteImport } from './routes/api.admin.requests.$id'
 
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
@@ -98,6 +110,26 @@ const CareersEventsRoute = CareersEventsRouteImport.update({
   path: '/events',
   getParentRoute: () => CareersRoute,
 } as any)
+const ApiLeadsRoute = ApiLeadsRouteImport.update({
+  id: '/api/leads',
+  path: '/api/leads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiApplicationsRoute = ApiApplicationsRouteImport.update({
+  id: '/api/applications',
+  path: '/api/applications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRequestsRoute = AdminRequestsRouteImport.update({
+  id: '/admin/requests',
+  path: '/admin/requests',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin/login',
+  path: '/admin/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutWhyConquerHireRoute = AboutWhyConquerHireRouteImport.update({
   id: '/why-conquer-hire',
   path: '/why-conquer-hire',
@@ -118,6 +150,46 @@ const AboutHistoryRoute = AboutHistoryRouteImport.update({
   path: '/history',
   getParentRoute: () => AboutRoute,
 } as any)
+const AboutAboutConquerRoute = AboutAboutConquerRouteImport.update({
+  id: '/about-conquer',
+  path: '/about-conquer',
+  getParentRoute: () => AboutRoute,
+} as any)
+const ApiNewsletterSubscribeRoute = ApiNewsletterSubscribeRouteImport.update({
+  id: '/api/newsletter/subscribe',
+  path: '/api/newsletter/subscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminRequestsRoute = ApiAdminRequestsRouteImport.update({
+  id: '/api/admin/requests',
+  path: '/api/admin/requests',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminMeRoute = ApiAdminMeRouteImport.update({
+  id: '/api/admin/me',
+  path: '/api/admin/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminLogoutRoute = ApiAdminLogoutRouteImport.update({
+  id: '/api/admin/logout',
+  path: '/api/admin/logout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminLoginRoute = ApiAdminLoginRouteImport.update({
+  id: '/api/admin/login',
+  path: '/api/admin/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRequestsIdRoute = AdminRequestsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AdminRequestsRoute,
+} as any)
+const ApiAdminRequestsIdRoute = ApiAdminRequestsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiAdminRequestsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -126,10 +198,15 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/insights': typeof InsightsRouteWithChildren
   '/services': typeof ServicesRouteWithChildren
+  '/about/about-conquer': typeof AboutAboutConquerRoute
   '/about/history': typeof AboutHistoryRoute
   '/about/mission-vision': typeof AboutMissionVisionRoute
   '/about/team': typeof AboutTeamRoute
   '/about/why-conquer-hire': typeof AboutWhyConquerHireRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/requests': typeof AdminRequestsRouteWithChildren
+  '/api/applications': typeof ApiApplicationsRoute
+  '/api/leads': typeof ApiLeadsRoute
   '/careers/events': typeof CareersEventsRoute
   '/careers/positions': typeof CareersPositionsRoute
   '/careers/requirements': typeof CareersRequirementsRoute
@@ -138,6 +215,13 @@ export interface FileRoutesByFullPath {
   '/services/it-hiring': typeof ServicesItHiringRoute
   '/services/non-it-hiring': typeof ServicesNonItHiringRoute
   '/services/other-solutions': typeof ServicesOtherSolutionsRoute
+  '/admin/requests/$id': typeof AdminRequestsIdRoute
+  '/api/admin/login': typeof ApiAdminLoginRoute
+  '/api/admin/logout': typeof ApiAdminLogoutRoute
+  '/api/admin/me': typeof ApiAdminMeRoute
+  '/api/admin/requests': typeof ApiAdminRequestsRouteWithChildren
+  '/api/newsletter/subscribe': typeof ApiNewsletterSubscribeRoute
+  '/api/admin/requests/$id': typeof ApiAdminRequestsIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -146,10 +230,15 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/insights': typeof InsightsRouteWithChildren
   '/services': typeof ServicesRouteWithChildren
+  '/about/about-conquer': typeof AboutAboutConquerRoute
   '/about/history': typeof AboutHistoryRoute
   '/about/mission-vision': typeof AboutMissionVisionRoute
   '/about/team': typeof AboutTeamRoute
   '/about/why-conquer-hire': typeof AboutWhyConquerHireRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/requests': typeof AdminRequestsRouteWithChildren
+  '/api/applications': typeof ApiApplicationsRoute
+  '/api/leads': typeof ApiLeadsRoute
   '/careers/events': typeof CareersEventsRoute
   '/careers/positions': typeof CareersPositionsRoute
   '/careers/requirements': typeof CareersRequirementsRoute
@@ -158,6 +247,13 @@ export interface FileRoutesByTo {
   '/services/it-hiring': typeof ServicesItHiringRoute
   '/services/non-it-hiring': typeof ServicesNonItHiringRoute
   '/services/other-solutions': typeof ServicesOtherSolutionsRoute
+  '/admin/requests/$id': typeof AdminRequestsIdRoute
+  '/api/admin/login': typeof ApiAdminLoginRoute
+  '/api/admin/logout': typeof ApiAdminLogoutRoute
+  '/api/admin/me': typeof ApiAdminMeRoute
+  '/api/admin/requests': typeof ApiAdminRequestsRouteWithChildren
+  '/api/newsletter/subscribe': typeof ApiNewsletterSubscribeRoute
+  '/api/admin/requests/$id': typeof ApiAdminRequestsIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -167,10 +263,15 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/insights': typeof InsightsRouteWithChildren
   '/services': typeof ServicesRouteWithChildren
+  '/about/about-conquer': typeof AboutAboutConquerRoute
   '/about/history': typeof AboutHistoryRoute
   '/about/mission-vision': typeof AboutMissionVisionRoute
   '/about/team': typeof AboutTeamRoute
   '/about/why-conquer-hire': typeof AboutWhyConquerHireRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/requests': typeof AdminRequestsRouteWithChildren
+  '/api/applications': typeof ApiApplicationsRoute
+  '/api/leads': typeof ApiLeadsRoute
   '/careers/events': typeof CareersEventsRoute
   '/careers/positions': typeof CareersPositionsRoute
   '/careers/requirements': typeof CareersRequirementsRoute
@@ -179,6 +280,13 @@ export interface FileRoutesById {
   '/services/it-hiring': typeof ServicesItHiringRoute
   '/services/non-it-hiring': typeof ServicesNonItHiringRoute
   '/services/other-solutions': typeof ServicesOtherSolutionsRoute
+  '/admin/requests/$id': typeof AdminRequestsIdRoute
+  '/api/admin/login': typeof ApiAdminLoginRoute
+  '/api/admin/logout': typeof ApiAdminLogoutRoute
+  '/api/admin/me': typeof ApiAdminMeRoute
+  '/api/admin/requests': typeof ApiAdminRequestsRouteWithChildren
+  '/api/newsletter/subscribe': typeof ApiNewsletterSubscribeRoute
+  '/api/admin/requests/$id': typeof ApiAdminRequestsIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -189,10 +297,15 @@ export interface FileRouteTypes {
     | '/contact'
     | '/insights'
     | '/services'
+    | '/about/about-conquer'
     | '/about/history'
     | '/about/mission-vision'
     | '/about/team'
     | '/about/why-conquer-hire'
+    | '/admin/login'
+    | '/admin/requests'
+    | '/api/applications'
+    | '/api/leads'
     | '/careers/events'
     | '/careers/positions'
     | '/careers/requirements'
@@ -201,6 +314,13 @@ export interface FileRouteTypes {
     | '/services/it-hiring'
     | '/services/non-it-hiring'
     | '/services/other-solutions'
+    | '/admin/requests/$id'
+    | '/api/admin/login'
+    | '/api/admin/logout'
+    | '/api/admin/me'
+    | '/api/admin/requests'
+    | '/api/newsletter/subscribe'
+    | '/api/admin/requests/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -209,10 +329,15 @@ export interface FileRouteTypes {
     | '/contact'
     | '/insights'
     | '/services'
+    | '/about/about-conquer'
     | '/about/history'
     | '/about/mission-vision'
     | '/about/team'
     | '/about/why-conquer-hire'
+    | '/admin/login'
+    | '/admin/requests'
+    | '/api/applications'
+    | '/api/leads'
     | '/careers/events'
     | '/careers/positions'
     | '/careers/requirements'
@@ -221,6 +346,13 @@ export interface FileRouteTypes {
     | '/services/it-hiring'
     | '/services/non-it-hiring'
     | '/services/other-solutions'
+    | '/admin/requests/$id'
+    | '/api/admin/login'
+    | '/api/admin/logout'
+    | '/api/admin/me'
+    | '/api/admin/requests'
+    | '/api/newsletter/subscribe'
+    | '/api/admin/requests/$id'
   id:
     | '__root__'
     | '/'
@@ -229,10 +361,15 @@ export interface FileRouteTypes {
     | '/contact'
     | '/insights'
     | '/services'
+    | '/about/about-conquer'
     | '/about/history'
     | '/about/mission-vision'
     | '/about/team'
     | '/about/why-conquer-hire'
+    | '/admin/login'
+    | '/admin/requests'
+    | '/api/applications'
+    | '/api/leads'
     | '/careers/events'
     | '/careers/positions'
     | '/careers/requirements'
@@ -241,6 +378,13 @@ export interface FileRouteTypes {
     | '/services/it-hiring'
     | '/services/non-it-hiring'
     | '/services/other-solutions'
+    | '/admin/requests/$id'
+    | '/api/admin/login'
+    | '/api/admin/logout'
+    | '/api/admin/me'
+    | '/api/admin/requests'
+    | '/api/newsletter/subscribe'
+    | '/api/admin/requests/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -250,6 +394,15 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   InsightsRoute: typeof InsightsRouteWithChildren
   ServicesRoute: typeof ServicesRouteWithChildren
+  AdminLoginRoute: typeof AdminLoginRoute
+  AdminRequestsRoute: typeof AdminRequestsRouteWithChildren
+  ApiApplicationsRoute: typeof ApiApplicationsRoute
+  ApiLeadsRoute: typeof ApiLeadsRoute
+  ApiAdminLoginRoute: typeof ApiAdminLoginRoute
+  ApiAdminLogoutRoute: typeof ApiAdminLogoutRoute
+  ApiAdminMeRoute: typeof ApiAdminMeRoute
+  ApiAdminRequestsRoute: typeof ApiAdminRequestsRouteWithChildren
+  ApiNewsletterSubscribeRoute: typeof ApiNewsletterSubscribeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -352,6 +505,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CareersEventsRouteImport
       parentRoute: typeof CareersRoute
     }
+    '/api/leads': {
+      id: '/api/leads'
+      path: '/api/leads'
+      fullPath: '/api/leads'
+      preLoaderRoute: typeof ApiLeadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/applications': {
+      id: '/api/applications'
+      path: '/api/applications'
+      fullPath: '/api/applications'
+      preLoaderRoute: typeof ApiApplicationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/requests': {
+      id: '/admin/requests'
+      path: '/admin/requests'
+      fullPath: '/admin/requests'
+      preLoaderRoute: typeof AdminRequestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/login': {
+      id: '/admin/login'
+      path: '/admin/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about/why-conquer-hire': {
       id: '/about/why-conquer-hire'
       path: '/why-conquer-hire'
@@ -380,10 +561,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutHistoryRouteImport
       parentRoute: typeof AboutRoute
     }
+    '/about/about-conquer': {
+      id: '/about/about-conquer'
+      path: '/about-conquer'
+      fullPath: '/about/about-conquer'
+      preLoaderRoute: typeof AboutAboutConquerRouteImport
+      parentRoute: typeof AboutRoute
+    }
+    '/api/newsletter/subscribe': {
+      id: '/api/newsletter/subscribe'
+      path: '/api/newsletter/subscribe'
+      fullPath: '/api/newsletter/subscribe'
+      preLoaderRoute: typeof ApiNewsletterSubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/requests': {
+      id: '/api/admin/requests'
+      path: '/api/admin/requests'
+      fullPath: '/api/admin/requests'
+      preLoaderRoute: typeof ApiAdminRequestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/me': {
+      id: '/api/admin/me'
+      path: '/api/admin/me'
+      fullPath: '/api/admin/me'
+      preLoaderRoute: typeof ApiAdminMeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/logout': {
+      id: '/api/admin/logout'
+      path: '/api/admin/logout'
+      fullPath: '/api/admin/logout'
+      preLoaderRoute: typeof ApiAdminLogoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/login': {
+      id: '/api/admin/login'
+      path: '/api/admin/login'
+      fullPath: '/api/admin/login'
+      preLoaderRoute: typeof ApiAdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/requests/$id': {
+      id: '/admin/requests/$id'
+      path: '/$id'
+      fullPath: '/admin/requests/$id'
+      preLoaderRoute: typeof AdminRequestsIdRouteImport
+      parentRoute: typeof AdminRequestsRoute
+    }
+    '/api/admin/requests/$id': {
+      id: '/api/admin/requests/$id'
+      path: '/$id'
+      fullPath: '/api/admin/requests/$id'
+      preLoaderRoute: typeof ApiAdminRequestsIdRouteImport
+      parentRoute: typeof ApiAdminRequestsRoute
+    }
   }
 }
 
 interface AboutRouteChildren {
+  AboutAboutConquerRoute: typeof AboutAboutConquerRoute
   AboutHistoryRoute: typeof AboutHistoryRoute
   AboutMissionVisionRoute: typeof AboutMissionVisionRoute
   AboutTeamRoute: typeof AboutTeamRoute
@@ -391,6 +629,7 @@ interface AboutRouteChildren {
 }
 
 const AboutRouteChildren: AboutRouteChildren = {
+  AboutAboutConquerRoute: AboutAboutConquerRoute,
   AboutHistoryRoute: AboutHistoryRoute,
   AboutMissionVisionRoute: AboutMissionVisionRoute,
   AboutTeamRoute: AboutTeamRoute,
@@ -444,6 +683,29 @@ const ServicesRouteWithChildren = ServicesRoute._addFileChildren(
   ServicesRouteChildren,
 )
 
+interface AdminRequestsRouteChildren {
+  AdminRequestsIdRoute: typeof AdminRequestsIdRoute
+}
+
+const AdminRequestsRouteChildren: AdminRequestsRouteChildren = {
+  AdminRequestsIdRoute: AdminRequestsIdRoute,
+}
+
+const AdminRequestsRouteWithChildren = AdminRequestsRoute._addFileChildren(
+  AdminRequestsRouteChildren,
+)
+
+interface ApiAdminRequestsRouteChildren {
+  ApiAdminRequestsIdRoute: typeof ApiAdminRequestsIdRoute
+}
+
+const ApiAdminRequestsRouteChildren: ApiAdminRequestsRouteChildren = {
+  ApiAdminRequestsIdRoute: ApiAdminRequestsIdRoute,
+}
+
+const ApiAdminRequestsRouteWithChildren =
+  ApiAdminRequestsRoute._addFileChildren(ApiAdminRequestsRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRouteWithChildren,
@@ -451,6 +713,15 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   InsightsRoute: InsightsRouteWithChildren,
   ServicesRoute: ServicesRouteWithChildren,
+  AdminLoginRoute: AdminLoginRoute,
+  AdminRequestsRoute: AdminRequestsRouteWithChildren,
+  ApiApplicationsRoute: ApiApplicationsRoute,
+  ApiLeadsRoute: ApiLeadsRoute,
+  ApiAdminLoginRoute: ApiAdminLoginRoute,
+  ApiAdminLogoutRoute: ApiAdminLogoutRoute,
+  ApiAdminMeRoute: ApiAdminMeRoute,
+  ApiAdminRequestsRoute: ApiAdminRequestsRouteWithChildren,
+  ApiNewsletterSubscribeRoute: ApiNewsletterSubscribeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

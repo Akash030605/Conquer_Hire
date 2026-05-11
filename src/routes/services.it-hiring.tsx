@@ -71,11 +71,11 @@ function ITPage() {
             <ResponsiveContainer>
               <BarChart data={demand} layout="vertical" margin={{ left: 30, right: 30 }}>
                 <XAxis type="number" hide domain={[0, 100]} />
-                <YAxis type="category" dataKey="skill" stroke="#cbd5e1" tickLine={false} axisLine={false} width={120} />
-                <Tooltip cursor={{ fill: "rgba(255,255,255,0.04)" }} contentStyle={{ background: "#0f2040", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, color: "#fff" }} />
+                <YAxis type="category" dataKey="skill" stroke="#a6a6a6" tickLine={false} axisLine={false} width={120} />
+                <Tooltip cursor={{ fill: "rgba(255,255,255,0.04)" }} contentStyle={{ background: "#151515", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, color: "#f2f2f2" }} />
                 <Bar dataKey="v" radius={[0, 6, 6, 0]}>
                   {demand.map((_, i) => (
-                    <Cell key={i} fill={i % 2 === 0 ? "#f97316" : "#fb923c"} />
+                    <Cell key={i} fill={i % 2 === 0 ? "#e50914" : "#ff3b3b"} />
                   ))}
                 </Bar>
               </BarChart>

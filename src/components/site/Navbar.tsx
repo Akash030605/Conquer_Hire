@@ -10,10 +10,11 @@ const dropdowns: Record<string, { columns: { title?: string; items: DropItem[] }
     columns: [
       {
         items: [
-          { label: "Why Choose Conquer Hire", to: "/about/why-conquer-hire", desc: "What sets us apart" },
+          { label: "About Conquer Hire", to: "/about/about-conquer", desc: "What sets us apart" },
           { label: "Company History", to: "/about/history", desc: "Our journey since 2021" },
           { label: "Mission & Vision", to: "/about/mission-vision", desc: "What drives us forward" },
-          { label: "Our Team", to: "/about/team", desc: "The people behind the work" },
+          { label: "Meet the Growth Enablers", to: "/about/team", desc: "The people behind the work" },
+          { label: "Why Choose Conquer Hire", to: "/about/why-conquer-hire", desc: "What sets us apart" },
         ],
       },
     ],
@@ -81,16 +82,16 @@ export function Navbar() {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-[rgba(10,22,40,0.85)] backdrop-blur-xl border-b border-white/10"
+          ? "bg-[rgba(13,13,13,0.9)] backdrop-blur-xl border-b border-white/10"
           : "bg-transparent"
       }`}
     >
-      <div className="container-x flex items-center justify-between h-[72px]">
+      <div className="container-x flex items-center justify-between h-[88px]">
         <Link to="/" className="flex items-center gap-3">
           <img
             src="/assets/conquer-hire-logo.png"
             alt="Conquer Hire"
-            className="h-11 w-auto"
+            className="h-30 w-auto md:h-[10.5rem]"
             loading="eager"
           />
         </Link>
@@ -130,7 +131,7 @@ export function Navbar() {
                                   className="block rounded-md px-3 py-2 hover:bg-white/5 transition group"
                                   onClick={() => setOpen(null)}
                                 >
-                                  <div className="text-sm font-medium text-white group-hover:text-orange transition">
+                                  <div className="text-sm font-medium text-white group-hover:text-orange-glow transition">
                                     {it.label}
                                   </div>
                                   {it.desc && (
@@ -173,8 +174,8 @@ export function Navbar() {
             transition={{ type: "tween", duration: 0.3 }}
             className="fixed inset-0 z-50 bg-navy-deep lg:hidden overflow-y-auto"
           >
-            <div className="container-x flex items-center justify-between h-[72px]">
-              <img src="/assets/conquer-hire-logo.png" alt="Conquer Hire" className="h-11" />
+            <div className="container-x flex items-center justify-between h-[88px]">
+              <img src="/assets/conquer-hire-logo.png" alt="Conquer Hire" className="h-14 w-auto" />
               <button onClick={() => setMobile(false)} aria-label="Close menu" className="p-2">
                 <X size={24} />
               </button>
@@ -189,7 +190,7 @@ export function Navbar() {
                   </summary>
                   <div className="pb-3 pl-2 space-y-1">
                     {val.columns.flatMap((c) => c.items).map((it) => (
-                      <Link key={it.label} to={it.to} onClick={() => setMobile(false)} className="block py-2 text-grey-mid hover:text-orange">
+                      <Link key={it.label} to={it.to} onClick={() => setMobile(false)} className="block py-2 text-grey-mid hover:text-orange-glow">
                         {it.label}
                       </Link>
                     ))}

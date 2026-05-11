@@ -29,6 +29,8 @@ function MiniChart() {
 
 function ReportsPage() {
   const [email, setEmail] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [resultMessage, setResultMessage] = useState<string | null>(null);
   return (
     <>
       <PageHero tag="Reports" title="Workforce Intelligence" highlight="Reports" subtitle="Annual studies, benchmarks, and deep dives — produced by the Conquer Hire research team." />
@@ -70,10 +72,40 @@ function ReportsPage() {
               <h3 className="font-display font-bold text-2xl md:text-3xl text-white">Stay ahead with workforce intelligence.</h3>
               <p className="text-grey-mid mt-2">Get our quarterly reports and trend briefings — straight to your inbox.</p>
             </div>
-            <form className="flex flex-col sm:flex-row gap-3" onSubmit={(e) => { e.preventDefault(); setEmail(""); }}>
+            <form
+              className="flex flex-col sm:flex-row gap-3"
+              onSubmit={async (e) => {
+                e.preventDefault();
+                setResultMessage(null);
+                setSubmitting(true);
+                try {
+                  const response = await fetch("/api/newsletter/subscribe", {
+                    method: "POST",
+                    headers: { "content-type": "application/json" },
+                    body: JSON.stringify({
+                      email,
+                      sourcePath: window.location.pathname,
+                      honeypot: "",
+                    }),
+                  });
+                  const payload = (await response.json()) as { ok: boolean; error?: { message?: string } };
+                  if (!response.ok || !payload.ok) {
+                    setResultMessage(payload.error?.message ?? "Subscription failed.");
+                    return;
+                  }
+                  setEmail("");
+                  setResultMessage("Subscribed successfully.");
+                } catch {
+                  setResultMessage("Network error. Please try again.");
+                } finally {
+                  setSubmitting(false);
+                }
+              }}
+            >
               <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@company.com" className="flex-1 bg-white/10 border border-white/20 rounded-md px-4 py-3 text-white placeholder:text-grey-mid focus:border-orange focus:outline-none" />
-              <button type="submit" className="btn-primary">Subscribe</button>
+              <button type="submit" className="btn-primary" disabled={submitting}>{submitting ? "Subscribing..." : "Subscribe"}</button>
             </form>
+            {resultMessage ? <p className="text-sm text-grey-mid md:col-span-2">{resultMessage}</p> : null}
           </div>
         </div>
       </section>

@@ -7,18 +7,18 @@ export const Route = createFileRoute("/careers/events")({
 });
 
 const events = [
-  { e: "🏖", n: "Team Day Out", m: "Mar 2025", g: "linear-gradient(135deg, #0a1628, #f97316)" },
-  { e: "🪔", n: "Diwali Celebrations", m: "Nov 2024", g: "linear-gradient(135deg, #f97316, #fb923c)" },
-  { e: "📊", n: "Quarterly All-Hands", m: "Apr 2025", g: "linear-gradient(135deg, #1e3a5f, #0a1628)" },
-  { e: "🎮", n: "Friday Game Nights", m: "Weekly", g: "linear-gradient(135deg, #0a1628, #1a3355)" },
-  { e: "🎉", n: "New Hire Welcome Week", m: "Monthly", g: "linear-gradient(135deg, #fb923c, #f97316)" },
-  { e: "🧘", n: "Wellness Wednesday", m: "Weekly", g: "linear-gradient(135deg, #1a3355, #f97316)" },
-  { e: "🏆", n: "Annual Awards Night", m: "Dec 2024", g: "linear-gradient(135deg, #0a1628, #fb923c)" },
-  { e: "🚀", n: "Product Launch Demos", m: "Quarterly", g: "linear-gradient(135deg, #1e3a5f, #f97316)" },
-  { e: "🥗", n: "Lunch & Learn", m: "Weekly", g: "linear-gradient(135deg, #f97316, #1e3a5f)" },
-  { e: "🎂", n: "Birthday Bash", m: "Monthly", g: "linear-gradient(135deg, #fb923c, #1a3355)" },
-  { e: "🏃", n: "Run Club", m: "Weekends", g: "linear-gradient(135deg, #0a1628, #1e3a5f)" },
-  { e: "🎄", n: "Year-End Party", m: "Dec 2024", g: "linear-gradient(135deg, #f97316, #0a1628)" },
+  { e: "🏖", n: "Team Day Out", m: "Mar 2025", g: "linear-gradient(135deg, #0d0d0d, #e50914)" },
+  { e: "🪔", n: "Diwali Celebrations", m: "Nov 2024", g: "linear-gradient(135deg, #e50914, #ff3b3b)" },
+  { e: "📊", n: "Quarterly All-Hands", m: "Apr 2025", g: "linear-gradient(135deg, #1d1d1d, #0d0d0d)" },
+  { e: "🎮", n: "Friday Game Nights", m: "Weekly", g: "linear-gradient(135deg, #0d0d0d, #151515)" },
+  { e: "🎉", n: "New Hire Welcome Week", m: "Monthly", g: "linear-gradient(135deg, #ff3b3b, #e50914)" },
+  { e: "🧘", n: "Wellness Wednesday", m: "Weekly", g: "linear-gradient(135deg, #151515, #e50914)" },
+  { e: "🏆", n: "Annual Awards Night", m: "Dec 2024", g: "linear-gradient(135deg, #0d0d0d, #ff3b3b)" },
+  { e: "🚀", n: "Product Launch Demos", m: "Quarterly", g: "linear-gradient(135deg, #1d1d1d, #e50914)" },
+  { e: "🥗", n: "Lunch & Learn", m: "Weekly", g: "linear-gradient(135deg, #e50914, #1d1d1d)" },
+  { e: "🎂", n: "Birthday Bash", m: "Monthly", g: "linear-gradient(135deg, #ff3b3b, #151515)" },
+  { e: "🏃", n: "Run Club", m: "Weekends", g: "linear-gradient(135deg, #0d0d0d, #1d1d1d)" },
+  { e: "🎄", n: "Year-End Party", m: "Dec 2024", g: "linear-gradient(135deg, #e50914, #0d0d0d)" },
 ];
 
 function EventsPage() {
